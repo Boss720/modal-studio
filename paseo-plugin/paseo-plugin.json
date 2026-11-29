@@ -1,0 +1,7 @@
+{
+  "id": "modal-studio",
+  "name": "Modal Studio",
+  "requirements": {
+    "paseo": ">=0.18.1"
+  }
+}

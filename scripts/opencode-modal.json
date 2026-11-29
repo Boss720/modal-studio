@@ -1,0 +1,57 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "enabled_providers": ["modal-studio"],
+  "model": "modal-studio/uncensored-coding",
+  "agent": {
+    "title": { "disable": true }
+  },
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "webfetch": "ask",
+    "external_directory": "ask"
+  },
+  "provider": {
+    "modal-studio": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Modal Studio",
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/v1",
+        "apiKey": "local",
+        "timeout": 900000
+      },
+      "models": {
+        "uncensored-coding": {
+          "name": "Qwen 3.6 35B-A3B (coding, H100)",
+          "tool_call": true,
+          "reasoning": true,
+          "temperature": true,
+          "attachment": false,
+          "modalities": { "input": ["text"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 },
+          "cost": { "input": 0, "output": 0 }
+        },
+        "uncensored-hard": {
+          "name": "Qwen 3.8 27B (reasoning and vision, H100)",
+          "tool_call": true,
+          "reasoning": true,
+          "temperature": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 },
+          "cost": { "input": 0, "output": 0 }
+        },
+        "uncensored-creative": {
+          "name": "Gemma 4 31B (writing and vision, H100)",
+          "tool_call": true,
+          "reasoning": true,
+          "temperature": true,
+          "attachment": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 },
+          "cost": { "input": 0, "output": 0 }
+        }
+      }
+    }
+  }
+}

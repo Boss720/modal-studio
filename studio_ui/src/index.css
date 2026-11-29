@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-canvas font-sans text-sm text-ink antialiased; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-stretch: 88%; letter-spacing: -0.005em; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-cyan-400; }
+  * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.16) transparent; }
+  ::selection { background: rgba(34,211,238,0.3); }
+}
+
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-panel/90 backdrop-blur; }
+  .field { @apply w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink placeholder:text-faint transition-colors hover:border-line-strong focus:border-cyan-400/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/20; }
+  .label { @apply text-[13px] font-medium text-ink; }
+  .hint { @apply text-xs leading-relaxed text-mute; }
+}
+
+input[type="range"] { @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-cyan-400; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; @apply h-4 w-4 rounded-full border-2 border-canvas bg-cyan-300; }
+input[type="range"]::-moz-range-thumb { @apply h-3.5 w-3.5 rounded-full border-2 border-canvas bg-cyan-300; }
+select.field option { background: #111520; }
+
+.hatch { background-image: repeating-linear-gradient(135deg, rgba(251,191,36,0.9) 0 2px, transparent 2px 4px); }
+.checker { background-color: #0d1018; background-image: conic-gradient(rgba(255,255,255,0.03) 25%, transparent 0 50%, rgba(255,255,255,0.03) 0 75%, transparent 0); background-size: 20px 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

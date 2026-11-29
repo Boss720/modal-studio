@@ -1,0 +1,35 @@
+# Secrets & credentials — NEVER commit
+.env
+.env.*
+!.env.example
+keys.txt
+*.pem
+*.key
+
+# Local generated artifacts & state
+outputs/
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend build & deps
+studio_ui/node_modules/
+studio_ui/dist/
+studio_backend/static/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/
+
+# Media exported from the Paseo panel
+studio-outputs/
